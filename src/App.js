@@ -5,6 +5,7 @@ const API_BASE_URL = 'http://localhost:5000/api';
 
 function App() {
   const [display, setDisplay] = useState('0');
+  const [result, setResult] = useState('');
   const [history, setHistory] = useState([]);
   const [showHistory, setShowHistory] = useState(false);
 
@@ -34,6 +35,7 @@ function App() {
 
   const handleClear = () => {
     setDisplay('0');
+    setResult('');
   };
 
   const handleCalculate = async () => {
@@ -47,15 +49,17 @@ function App() {
       });
 
       const data = await response.json();
-      
+
       if (data.success) {
-        setDisplay(data.result.toString());
+        setResult(data.result.toString());
         fetchHistory(); // Refresh history
       } else {
+        setResult('');
         alert('Error: ' + data.error);
       }
     } catch (error) {
       console.error('Calculation error:', error);
+      setResult('');
       alert('Error calculating result');
     }
   };
@@ -84,12 +88,17 @@ function App() {
     <div className="calculator-app">
       <div className="calculator">
         <div className="display">
-          <input 
-            type="text" 
-            value={display} 
-            readOnly 
+          <input
+            type="text"
+            value={display}
+            readOnly
             className="display-input"
           />
+          {result && (
+            <div className="result-display">
+              = {result}
+            </div>
+          )}
         </div>
         
         <div className="buttons">
